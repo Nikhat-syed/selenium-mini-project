@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Croma Product Scraper | Selenium & Power BI Report</title><script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+:root{--navy:#101d35;--ink:#182840;--muted:#65758a;--paper:#eff4f8;--teal:#079b91;--gold:#e5ac45;--line:#dce5ed}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Inter,Segoe UI,Arial,sans-serif}
+header{position:sticky;top:0;background:linear-gradient(110deg,#101d35,#17455a 72%,#078f87);color:#fff;padding:16px 4vw;display:flex;justify-content:space-between;align-items:center;gap:20px;z-index:9}
+header small{color:#c3d8e3}nav{display:flex;flex-wrap:wrap;gap:6px}nav a{color:#e7f4f7;text-decoration:none;font-size:12px;padding:5px 8px;border-radius:7px}nav a:hover{background:#ffffff22}
+main{max-width:1100px;margin:26px auto;padding:0 18px}section{background:#fff;border:1px solid var(--line);border-radius:17px;padding:30px 36px;margin-bottom:22px;scroll-margin-top:95px;box-shadow:0 10px 25px #172b4410;position:relative;overflow:hidden}section:before{content:"";position:absolute;top:0;left:0;height:5px;width:100%;background:linear-gradient(90deg,var(--teal),#62c6ce,var(--gold))}
+.eyebrow{font-size:11px;color:var(--teal);font-weight:800;letter-spacing:.14em;text-transform:uppercase}h1{font-size:43px;line-height:1.08;margin:12px 0}h2{font-size:26px;margin:5px 0 12px}h3{font-size:16px;margin:8px 0}p{color:#4c5f75}.hero{background:linear-gradient(135deg,#101d35,#17475b 70%,#0a9289);color:#fff;border-radius:15px;padding:28px;margin-top:20px}.hero p{color:#d9e8ef;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.kpi{background:#f5f9fb;border:1px solid var(--line);padding:15px;border-radius:12px}.kpi b{display:block;font-size:25px;color:#152b47}.kpi span{font-size:12px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.panel{border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0}.chart{height:360px;width:100%}.note{background:#effaf8;border-left:4px solid var(--teal);padding:12px 15px;border-radius:0 9px 9px 0;margin:15px 0;color:#35565d}.warn{background:#fff8e9;border-left-color:var(--gold);color:#67522b}
+pre{white-space:pre-wrap;overflow:auto;background:#101d35;color:#e6f0f8;padding:16px;border-radius:11px;font:12px/1.5 Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0}th,td{border-bottom:1px solid var(--line);padding:9px;text-align:left}th{background:#f1f6f9}
+.tag{display:inline-block;background:#e6f6f4;color:#087d75;border-radius:30px;padding:5px 10px;font-size:11px;font-weight:700;margin:3px}
+@media(max-width:760px){header{position:relative;display:block}nav{margin-top:10px}section{padding:24px 18px}.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}h1{font-size:34px}}
+@media print{header{position:static}nav{display:none}body{background:#fff}section{break-after:page;box-shadow:none}}
+</style></head><body>
+<header><div><b>CROMA PRODUCT INTELLIGENCE</b><br><small>Selenium Web Scraping · Python · Power BI</small></div><nav><a href="#overview">Overview</a><a href="#workflow">Workflow</a><a href="#analysis">Analysis</a><a href="#dashboard">Dashboard</a><a href="#insights">Insights</a><a href="#quality">Quality</a></nav></header>
+<main>
+<section id="overview"><div class="eyebrow">01 / Project overview</div><div class="hero"><div class="tag">PYTHON AUTOMATION</div><div class="tag">WEB SCRAPING</div><div class="tag">POWER BI</div><h1>Croma Product Price<br>Intelligence</h1><p>Automating product discovery and price collection across electronics and home-appliance categories, then transforming the extracted data into category-level analysis and a Power BI dashboard.</p></div>
+<div class="grid"><div class="kpi"><b>68</b><span>Cleaned product records in notebook output</span></div><div class="kpi"><b>4</b><span>Categories in final cleaned output</span></div><div class="kpi"><b>₹2,32,990</b><span>Highest captured product price</span></div><div class="kpi"><b>6</b><span>Product categories targeted by scraper</span></div></div>
+<h2>Problem statement</h2><p>Manually collecting product names, prices and product links across multiple e-commerce categories is time-consuming. This project uses Selenium WebDriver to automate browser navigation and product extraction from Croma category pages, stores the results in a structured dataset, performs price cleaning and exploratory analysis, and presents selected comparisons in Power BI.</p>
+<div class="note">The report is based on the uploaded Selenium notebook and the supplied PBIX report layout. The notebook output contains the 68-record cleaned dataset summary; the original CSV export was not included with the upload, so detailed distributions are reported only where the notebook outputs provide them.</div>
+</section>
+<section id="workflow"><div class="eyebrow">02 / Scraping workflow</div><h2>How the data collection works</h2><div class="two"><div class="panel"><h3>Target categories</h3><ul><li>Mobiles</li><li>Laptops</li><li>Televisions</li><li>Refrigerators</li><li>Air Conditioners</li><li>Washing Machines</li></ul></div><div class="panel"><h3>Automation steps</h3><ol><li>Launch Chrome using Selenium WebDriver and ChromeDriverManager</li><li>Open each Croma category URL</li><li>Wait for the page and scroll to load product content</li><li>Locate product cards using CSS selectors</li><li>Extract title, price and product URL</li><li>Store results in a Pandas DataFrame and export CSV</li></ol></div></div>
+<h3>Core Selenium extraction pattern</h3><pre>products = driver.find_elements(By.CSS_SELECTOR, "li.product-item")
+
+for p in products:
+    try:
+        title = p.find_element(
+            By.CSS_SELECTOR, "h3.product-title"
+        ).text
+    except:
+        title = "N/A"
+
+    try:
+        price = p.find_element(
+            By.CSS_SELECTOR, "span.new-price"
+        ).text
+    except:
+        try:
+            price = p.find_element(
+                By.CSS_SELECTOR, "span.amount"
+            ).text
+        except:
+            price = "N/A"
+
+    link = p.find_element(
+        By.TAG_NAME, "a"
+    ).get_attribute("href")</pre>
+<p>The notebook records initial page-level counts of 21 Mobiles, 1 Laptop, 6 Televisions, 21 Refrigerators, 21 Air Conditioners and 1 Washing Machine during the scraping run.</p>
+</section>
+<section id="analysis"><div class="eyebrow">03 / Data cleaning & EDA</div><h2>From scraped text to analysis-ready prices</h2><p>The notebook removes records where title, price or link is marked as <code>N/A</code>, exports a cleaned CSV, removes the rupee symbol and comma separators from price strings, and converts price to an integer for numeric analysis.</p>
+<div class="two"><div class="panel"><h3>Average price by category</h3><div id="avgChart" class="chart"></div></div><div class="panel"><h3>Product records by category</h3><div id="countChart" class="chart"></div></div></div>
+<h3>Notebook price-cleaning operations</h3><pre>df = df[
+    (df['Title'] != 'N/A') &
+    (df['Price'] != 'N/A') &
+    (df['Link'] != 'N/A')
+]
+
+df['Price'] = df['Price'].str.replace('₹', '', regex=False)
+df['Price'] = df['Price'].str.replace(',', '', regex=False)
+df['Price'] = df['Price'].astype(int)</pre>
+<div class="note warn"><b>Execution-order check:</b> One notebook output shows Price already as int32 before the later cell applies the string-only <code>.str</code> accessor. If cells are rerun top-to-bottom, clean the price as text before converting it to integer, or convert safely with <code>astype(str)</code> before string replacement.</div>
+</section>
+<section id="dashboard"><div class="eyebrow">04 / Power BI dashboard</div><h2>Dashboard visuals and analytical views</h2><p>The supplied PBIX layout contains four visuals, with titles and field bindings read from its report metadata.</p>
+<div class="two"><div class="panel"><h3>Category-wise Product Count</h3><p>Column chart grouped by Category, with product Title used as the series and Price in the value role. The title and field configuration are present in the PBIX.</p></div><div class="panel"><h3>Price Distribution</h3><p>Clustered column chart using Price Bins on the category axis and a count aggregation of Price. This is intended to show how captured products are distributed across price ranges.</p></div><div class="panel"><h3>Top 10 Expensive Products</h3><p>Clustered column chart comparing product titles and summed Price, limited to the top ten titles in the report query.</p></div><div class="panel"><h3>Product Cards with Links</h3><p>Table visual showing product Title, Price and Link, allowing the report consumer to inspect product-level details and source URLs.</p></div></div>
+<div class="note">The PBIX file contains the visual layout and field configuration. The charts in this companion report are reconstructed from the notebook's available aggregate outputs; they are not a live rendering of Power BI visuals.</div>
+</section>
+<section id="insights"><div class="eyebrow">05 / Product insights</div><h2>Highest-priced captured product by category</h2><div id="highChart" class="chart" style="height:390px"></div>
+<table><tr><th>Category in notebook</th><th>Product shown by notebook</th><th>Price</th></tr>
+<tr><td>Air Conditioners</td><td>Microsoft Surface Pro 11th Edition Wi-Fi Windows</td><td>₹232,990</td></tr><tr><td>Mobiles</td><td>Apple iPhone 16 (128GB, Teal)</td><td>₹73,500</td></tr><tr><td>Refrigerators</td><td>LG 6 in 1 Convertible 1.5 Ton 5 Star Dual Inverter</td><td>₹44,990</td></tr><tr><td>Televisions</td><td>SONY Playstation 5 Slim 1TB SSD (CFI-2008A01X)</td><td>₹54,990</td></tr></table>
+<h3>Average price output from notebook</h3>
+<table><tr><th>Category</th><th>Average price (₹)</th></tr><tr><td>Air Conditioners</td><td>82,777.95</td></tr><tr><td>Mobiles</td><td>30,004.67</td></tr><tr><td>Refrigerators</td><td>16,267.90</td></tr><tr><td>Televisions</td><td>39,991.80</td></tr></table>
+<div class="note">The Air Conditioners average is unusually high relative to other categories. The notebook's highest-priced item in this category is a Microsoft Surface Pro, suggesting a product-category assignment or scraping classification issue that should be checked before drawing commercial conclusions.</div>
+</section>
+<section id="quality"><div class="eyebrow">06 / Findings, limitations & next steps</div><h2>What this project demonstrates</h2><ul><li>Automated browser interaction and page navigation with Selenium.</li><li>Extraction of product titles, prices and product links using CSS selectors.</li><li>Structured data creation and export using Pandas.</li><li>Cleaning and numeric conversion of product price values.</li><li>Category-level aggregation and visualisation using Pandas, Matplotlib and Seaborn.</li><li>Power BI report design with category comparison, price bins, top expensive products and product-link table.</li></ul>
+<h3>Data quality observations</h3><ul><li>The final cleaned notebook output contains 68 records across four categories: Mobiles (21), Refrigerators (21), Air Conditioners (21) and Televisions (5).</li><li>Laptops and Washing Machines were targeted during scraping but do not appear in the final category-count output.</li><li>The scraper log reports six televisions found, while the cleaned output contains five; investigate records removed during cleaning.</li><li>At least two high-priced product/category pairings appear inconsistent: a Microsoft Surface Pro under Air Conditioners and a PlayStation 5 under Televisions.</li><li>The notebook uses fixed sleep delays; explicit waits and pagination/lazy-load handling would improve reliability.</li><li>Web page structure and CSS selectors can change; scraping should respect the website's terms and applicable access rules.</li></ul>
+<h3>Recommended improvements</h3><ol><li>Use WebDriverWait and explicit element conditions instead of fixed sleeps.</li><li>Validate category membership using product URLs or breadcrumbs before saving.</li><li>Capture all pages / pagination where applicable and record scrape timestamp.</li><li>Handle missing prices and numeric parsing in one robust cleaning function.</li><li>Re-run the notebook from a clean kernel and ensure cell order is reproducible.</li><li>Add a date/time slicer or category slicer to the Power BI dashboard.</li><li>Add median price, minimum/maximum price, category share and price-band comparisons.</li></ol>
+<h3>Tools & skills</h3><div><span class="tag">Python</span><span class="tag">Selenium</span><span class="tag">Chrome WebDriver</span><span class="tag">webdriver-manager</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Power BI</span></div>
+<p><b>Project files:</b> <code>Selenium.ipynb</code> and <code>selenium projects.pbix</code>. The notebook also exports <code>croma_all_categories.csv</code> and <code>croma_cleaned_products.csv</code> during execution.</p>
+</section>
+</main>
+<script>
+const D={"avg_labels": ["Air Conditioners", "Mobiles", "Refrigerators", "Televisions"], "avg_values": [82777.95, 30004.67, 16267.9, 39991.8], "count_labels": ["Mobiles", "Refrigerators", "Air Conditioners", "Televisions"], "count_values": [21, 21, 21, 5], "max_labels": ["Air Conditioners", "Mobiles", "Refrigerators", "Televisions"], "max_values": [232990, 73500, 44990, 54990], "max_products": ["Microsoft Surface Pro 11th Edition Wi-Fi Windows", "Apple iPhone 16 (128GB, Teal)", "LG 6 in 1 Convertible 1.5 Ton 5 Star Dual Inverter", "SONY Playstation 5 Slim 1TB SSD (CFI-2008A01X)"]};
+const base={paper_bgcolor:'white',plot_bgcolor:'white',font:{family:'Segoe UI,Arial',color:'#24364d'},margin:{l:65,r:20,t:25,b:70},showlegend:false};
+Plotly.newPlot('avgChart',[{type:'bar',x:D.avg_labels,y:D.avg_values,marker:{color:'#079b91'},hovertemplate:'%{x}<br>Average price: ₹%{y:,.2f}<extra></extra>'}],{...base,yaxis:{title:'Average price (₹)'}},{responsive:true,displaylogo:false});
+Plotly.newPlot('countChart',[{type:'bar',x:D.count_labels,y:D.count_values,marker:{color:'#426b9b'},hovertemplate:'%{x}<br>Products: %{y}<extra></extra>'}],{...base,yaxis:{title:'Product count'}},{responsive:true,displaylogo:false});
+Plotly.newPlot('highChart',[{type:'bar',orientation:'h',y:D.max_labels,x:D.max_values,marker:{color:'#e5ac45'},text:D.max_values.map(v=>'₹'+v.toLocaleString('en-IN')),textposition:'outside',customdata:D.max_products,hovertemplate:'%{y}<br>%{customdata}<br>₹%{x:,.0f}<extra></extra>'}],{...base,margin:{l:130,r:70,t:25,b:45},xaxis:{title:'Price (₹)'}},{responsive:true,displaylogo:false});
+</script></body></html>
